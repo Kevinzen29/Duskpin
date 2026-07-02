@@ -1,0 +1,1508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Duskpine – Find your quiet. Anytime, anywhere.</title>
+<style>
+  @font-face {
+    font-family: 'Aeonik';
+    src: url('https://fonts.cdnfonts.com/s/86583/AeonikTRIAL-Regular.woff') format('woff');
+    font-weight: 400;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: 'Aeonik';
+    src: url('https://fonts.cdnfonts.com/s/86583/AeonikTRIAL-Light.woff') format('woff');
+    font-weight: 300;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: 'Aeonik';
+    src: url('https://fonts.cdnfonts.com/s/86583/AeonikTRIAL-Medium.woff') format('woff');
+    font-weight: 500;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: 'Aeonik';
+    src: url('https://fonts.cdnfonts.com/s/86583/AeonikTRIAL-Bold.woff') format('woff');
+    font-weight: 700;
+    font-style: normal;
+  }
+</style>
+<link href="https://fonts.cdnfonts.com/css/aeonik" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #243657;
+    --navy-dark: #243657;
+    --navy-mid: #243657;
+    --white: #ffffff;
+    --off-white: #f8f7f5;
+    --gray-light: #f0eeeb;
+    --gray-text: #6b7280;
+    --gray-mid: #9ca3af;
+    --accent: #e8e0d5;
+    --text-dark: #1a1a2e;
+    --text-body: #4b5563;
+    --border: #e5e7eb;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Aeonik', sans-serif;
+    color: var(--text-dark);
+    background: var(--white);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6,
+  strong, b,
+  button,
+  .btn-primary,
+  .btn-ghost {
+    font-weight: 500;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 48px;
+    transition: background 0.4s ease, backdrop-filter 0.4s;
+  }
+  nav.scrolled {
+    background: rgba(36, 54, 87, 0.92);
+    backdrop-filter: blur(12px);
+  }
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+  }
+  .nav-logo-img {
+    height: 28px;
+    width: auto;
+    display: block;
+    filter: none;
+  }
+  .footer-brand .nav-logo .nav-logo-img {
+    height: 26px;
+    filter: none;
+  }
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  .nav-links a {
+    color: rgba(255,255,255,0.8);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 400;
+    transition: color 0.2s;
+    letter-spacing: 0.2px;
+  }
+  .nav-links a:hover { color: var(--white); }
+  .nav-links a.active { color: var(--white); font-weight: 500; }
+  .nav-cart {
+    color: var(--white);
+    position: relative;
+    cursor: pointer;
+    opacity: 0.85;
+  }
+  .nav-cart svg { width: 22px; height: 22px; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background:
+      radial-gradient(circle at 51% 43%, rgba(72, 96, 151, 0.32), transparent 34%),
+      radial-gradient(circle at 38% 34%, rgba(13, 26, 50, 0.34), transparent 24%),
+      radial-gradient(circle at 58% 22%, rgba(73, 99, 158, 0.18), transparent 19%),
+      var(--navy);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 120px 24px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 50% 46%, transparent 0 24%, rgba(21, 35, 63, 0.32) 48%, rgba(21, 35, 63, 0.44) 100%),
+      rgba(36, 54, 87, 0.2);
+    pointer-events: none;
+    z-index: 1;
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 46%;
+    width: min(72vw, 790px);
+    aspect-ratio: 1;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background:
+      radial-gradient(circle at 65% 30%, rgba(86, 112, 176, 0.2), transparent 20%),
+      radial-gradient(circle at 35% 43%, rgba(90, 116, 180, 0.22), transparent 24%),
+      radial-gradient(circle at 44% 68%, rgba(8, 21, 43, 0.42), transparent 32%);
+    filter: blur(12px);
+    opacity: 0.9;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .hero-bg-shape {
+    display: none;
+  }
+  @keyframes floatShape {
+    0%, 100% { transform: translate(-50%, -50%) scale(1) rotate(0deg); }
+    50% { transform: translate(-50%, -52%) scale(1.05) rotate(5deg); }
+  }
+  .hero-blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none;
+    animation: blobPulse 6s ease-in-out infinite;
+    z-index: 0;
+  }
+  .hero-blob-1 {
+    width: 400px; height: 400px;
+    background: rgba(100, 120, 180, 0.15);
+    top: 10%; left: 10%;
+  }
+  .hero-blob-2 {
+    width: 300px; height: 300px;
+    background: rgba(80, 100, 160, 0.1);
+    bottom: 15%; right: 10%;
+    animation-delay: 3s;
+  }
+  @keyframes blobPulse {
+    0%, 100% { transform: scale(1); opacity: 0.6; }
+    50% { transform: scale(1.2); opacity: 1; }
+  }
+
+  .hero-product {
+    position: absolute;
+    top: 46%;
+    left: 50%;
+    width: min(68vw, 760px);
+    height: auto;
+    transform: translate(-50%, -50%) rotate(-8deg);
+    opacity: 0.22;
+    filter: brightness(0.56) sepia(0.2) saturate(1.35) hue-rotate(182deg) contrast(1.06) drop-shadow(0 34px 86px rgba(0,0,0,0.34));
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .hero-dots {
+    position: absolute;
+    left: 22px;
+    bottom: 22px;
+    width: min(66vw, 640px);
+    height: 220px;
+    opacity: 0.32;
+    background-image: radial-gradient(circle, rgba(78, 101, 178, 0.82) 3px, transparent 3px);
+    background-size: 42px 42px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .hero-eyebrow {
+    display: none;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.45);
+    margin-bottom: 24px;
+    animation: fadeUp 0.8s ease 0.2s both;
+    position: relative;
+    z-index: 2;
+  }
+  .hero h1 {
+    font-family: 'Aeonik', sans-serif;
+    font-size: clamp(48px, 5.6vw, 72px);
+    font-weight: 500;
+    color: var(--white);
+    line-height: 1.08;
+    letter-spacing: -0.5px;
+    margin-bottom: 24px;
+    animation: fadeUp 0.8s ease 0.4s both;
+    position: relative;
+    z-index: 2;
+  }
+  .hero-sub {
+    font-size: clamp(17px, 1.5vw, 22px);
+    color: rgba(255,255,255,0.72);
+    max-width: 650px;
+    line-height: 1.28;
+    margin-bottom: 34px;
+    animation: fadeUp 0.8s ease 0.6s both;
+    position: relative;
+    z-index: 2;
+  }
+  .hero-sub em {
+    font-style: normal;
+    text-decoration: underline;
+    text-decoration-color: rgba(255,255,255,0.3);
+    color: rgba(255,255,255,0.75);
+  }
+  .hero-ctas {
+    display: flex;
+    gap: 16px;
+    animation: fadeUp 0.8s ease 0.8s both;
+    position: relative;
+    z-index: 2;
+  }
+  .btn-primary {
+    background: var(--white);
+    color: var(--navy-dark);
+    border: none;
+    padding: 14px 28px;
+    border-radius: 100px;
+    font-family: 'Aeonik', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    letter-spacing: 0.2px;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+  }
+  .btn-ghost {
+    background: transparent;
+    color: rgba(255,255,255,0.75);
+    border: none;
+    padding: 14px 20px;
+    border-radius: 100px;
+    font-family: 'Aeonik', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: color 0.2s;
+    text-decoration: none;
+  }
+  .btn-ghost:hover { color: var(--white); }
+  .btn-ghost .arrow { transition: transform 0.2s; }
+  .btn-ghost:hover .arrow { transform: translateX(3px); }
+
+  /* ── TRUSTED ── */
+  .trusted {
+    background: var(--white);
+    padding: 48px 48px 32px;
+    text-align: center;
+  }
+  .trusted-label {
+    font-size: 12px;
+    color: var(--gray-mid);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+  }
+  .trusted-logos {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 48px;
+    flex-wrap: wrap;
+  }
+  .trusted-logos span {
+    font-size: 18px;
+    font-weight: 500;
+    color: #bbb;
+    letter-spacing: -0.5px;
+    font-family: 'Aeonik', sans-serif;
+    transition: color 0.3s;
+  }
+  .trusted-logos span:hover { color: #888; }
+  .logo-tata { font-size: 14px; border: 1.5px solid #ccc; padding: 4px 10px; border-radius: 3px; font-family: 'Aeonik', sans-serif; letter-spacing: 1px; }
+  .logo-ehl { font-size: 18px; font-family: 'Aeonik', sans-serif; font-weight: 300; letter-spacing: 3px; }
+  .logo-sav { font-size: 20px; font-family: 'Aeonik', sans-serif; font-weight: 500; }
+
+  /* ── SECTION BASE ── */
+  section { padding: 100px 48px; }
+
+  .section-tag {
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gray-mid);
+    margin-bottom: 16px;
+  }
+  .section-title {
+    font-family: 'Aeonik', sans-serif;
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 500;
+    color: var(--text-dark);
+    line-height: 1.15;
+    letter-spacing: -0.3px;
+  }
+  .section-sub {
+    font-size: 15px;
+    color: var(--text-body);
+    line-height: 1.7;
+    max-width: 460px;
+  }
+
+  /* ── CRAFTED SECTION ── */
+  .crafted {
+    background: var(--white);
+    padding: 104px 48px 112px;
+  }
+  .crafted-inner {
+    max-width: 1210px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(300px, 0.9fr) minmax(420px, 1fr);
+    column-gap: 96px;
+    row-gap: 120px;
+    align-items: start;
+  }
+  .crafted-header {
+    text-align: center;
+    grid-column: 1 / -1;
+    margin-bottom: 0;
+  }
+  .crafted-header .section-title {
+    font-size: clamp(34px, 3.6vw, 56px);
+    line-height: 1.08;
+  }
+  .crafted-header .section-sub {
+    margin: 26px auto 0;
+    max-width: 520px;
+    font-size: 18px;
+    line-height: 1.25;
+    color: #35323d;
+  }
+  .crafted-features {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    padding-top: 54px;
+  }
+  .feature-item {
+    opacity: 0.5;
+    padding: 0 0 68px;
+    transform: none;
+    transition: opacity 0.35s ease, color 0.35s ease;
+    cursor: default;
+  }
+  .feature-item:not(:last-child) {
+    border-bottom: 1px solid #e8e6e2;
+    margin-bottom: 58px;
+  }
+  .feature-item.visible,
+  .feature-item.active {
+    opacity: 1;
+  }
+  .feature-item h3 {
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--text-dark);
+    margin-bottom: 18px;
+    line-height: 1.1;
+  }
+  .feature-item p {
+    font-size: 13px;
+    color: var(--text-body);
+    line-height: 1.35;
+    max-width: 520px;
+  }
+  .crafted-image {
+    border-radius: 22px;
+    overflow: hidden;
+    background: #f7f7f7;
+    aspect-ratio: 1 / 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    opacity: 0;
+    transform: translateX(20px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .crafted-image.visible {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  .crafted-image-frame {
+    position: relative;
+    width: 100%;
+    height: 100%;
+  }
+  .crafted-slide {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.45s ease;
+  }
+  .crafted-slide.active { opacity: 1; }
+  .crafted-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .crafted-slide-1 {
+    background:
+      radial-gradient(circle at 70% 30%, rgba(255,255,255,0.95) 0 13%, transparent 14%),
+      linear-gradient(145deg, #ffffff, #f5f5f3);
+  }
+  .crafted-slide img { filter: drop-shadow(0 18px 34px rgba(0,0,0,0.12)); }
+  .crafted-slide-2 {
+    background:
+      radial-gradient(circle at 70% 30%, rgba(255,255,255,0.95) 0 13%, transparent 14%),
+      linear-gradient(145deg, #ffffff, #f5f5f3);
+  }
+  .crafted-slide-3 {
+    background:
+      radial-gradient(circle at 70% 30%, rgba(255,255,255,0.95) 0 13%, transparent 14%),
+      linear-gradient(145deg, #ffffff, #f5f5f3);
+  }
+
+  /* ── DIFFERENCE SECTION ── */
+  .difference {
+    background: var(--white);
+    padding: 120px 48px 96px;
+    text-align: center;
+  }
+  .difference-header {
+    margin-bottom: 72px;
+  }
+  .difference-header .section-title {
+    font-size: clamp(32px, 3vw, 48px);
+    line-height: 1.1;
+  }
+  .difference-header .section-sub {
+    margin: 14px auto 0;
+    font-size: 15px;
+    color: #35323d;
+  }
+
+  /* ── SCIENCE CARD ── */
+  .science-card {
+    max-width: 1166px;
+    margin: 0 auto;
+    background: var(--off-white);
+    border-radius: 18px;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: minmax(300px, 0.83fr) minmax(540px, 1.17fr);
+    gap: 48px;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+    min-height: 680px;
+    padding: 56px;
+  }
+  .science-card.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .science-card-left {
+    padding: 10px 0 0 0;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    background: var(--off-white);
+  }
+  .science-card-left h3 {
+    font-family: 'Aeonik', sans-serif;
+    font-size: clamp(26px, 2.1vw, 34px);
+    font-weight: 500;
+    line-height: 1.18;
+    margin-bottom: 38px;
+    color: var(--text-dark);
+    letter-spacing: 0;
+    max-width: 320px;
+  }
+  .science-card-left p {
+    font-size: 11px;
+    color: #35323d;
+    line-height: 1.22;
+    max-width: 305px;
+  }
+  .discover-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    color: #243657;
+    text-decoration: none;
+    margin-top: 38px;
+    transition: gap 0.2s;
+  }
+  .discover-link:hover { gap: 10px; }
+
+  .science-card-right {
+    background: #ffffff;
+    border-radius: 18px;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(17, 24, 39, 0.04);
+  }
+
+  .sc-product-area {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 82px 76px 20px 54px;
+    position: relative;
+  }
+  .sc-product-img {
+    width: min(28vw, 315px);
+    height: min(28vw, 315px);
+    object-fit: contain;
+    filter: none;
+    animation: epFloat 5s ease-in-out infinite;
+  }
+  @keyframes epFloat {
+    0%, 100% { transform: translateY(0px) rotate(-2deg); }
+    50%       { transform: translateY(-12px) rotate(1deg); }
+  }
+
+  .sc-swatches {
+    position: absolute;
+    right: 36px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+  .sc-swatch {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .sc-swatch:hover { transform: scale(1.2); }
+  .sc-swatch.active { box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px #243657; }
+  .sw-black  { background: #000000; }
+  .sw-white  { background: #ffffff; border: 2px solid #d9d9d9; }
+  .sw-navy   { background: #e9e9e5; }
+  .sw-navyd  { background: #243657; }
+
+  .sc-stat-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 36px 32px 36px;
+    gap: 24px;
+  }
+  .sc-stat-group { display: flex; flex-direction: column; gap: 2px; }
+  .stat-number {
+    font-family: 'Aeonik', sans-serif;
+    font-size: clamp(44px, 4vw, 58px);
+    font-weight: 500;
+    color: #000000;
+    line-height: 1;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 2px;
+  }
+  .stat-pct {
+    font-size: clamp(24px, 2vw, 34px);
+    font-weight: 400;
+    color: #000000;
+  }
+  .stat-label {
+    font-size: 11px;
+    color: #8d8d8d;
+    letter-spacing: 0;
+    margin-top: 10px;
+  }
+  .shop-btn {
+    background: var(--navy);
+    color: var(--white);
+    border: none;
+    min-width: 148px;
+    padding: 13px 28px;
+    border-radius: 100px;
+    font-family: 'Aeonik', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: transform 0.2s, background 0.2s, box-shadow 0.2s;
+    letter-spacing: 0.2px;
+  }
+  .shop-btn:hover {
+    transform: translateY(-2px);
+    background: #243657;
+    box-shadow: 0 8px 24px rgba(26,35,64,0.25);
+  }
+
+  /* ── USE CASES ── */
+  .use-cases {
+    background: var(--white);
+    text-align: center;
+    padding: 120px 48px 110px;
+  }
+  .use-cases-header { margin-bottom: 128px; }
+  .use-cases-header .section-title {
+    font-size: clamp(34px, 3.3vw, 52px);
+    line-height: 1.08;
+  }
+  .use-cases-header .section-sub {
+    margin: 24px auto 0;
+    max-width: 560px;
+    font-size: 17px;
+    line-height: 1.22;
+    color: #35323d;
+  }
+
+  .cards-grid {
+    max-width: 1168px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 330px 1fr 330px;
+    grid-template-rows: 300px 300px;
+    gap: 22px;
+    text-align: left;
+  }
+  .use-card {
+    border-radius: 18px;
+    padding: 0;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+    overflow: hidden;
+  }
+  .use-card.visible { opacity: 1; transform: translateY(0); }
+  .use-card:nth-child(2) { transition-delay: 0.1s; }
+  .use-card:nth-child(3) { transition-delay: 0.2s; }
+  .use-card:nth-child(4) { transition-delay: 0.3s; }
+
+  .use-card-light { background: var(--off-white); }
+  .use-card-dark { background: var(--navy); }
+  .use-card-sleep { padding: 24px; }
+  .use-card-focus {
+    grid-column: span 2;
+    position: relative;
+    padding: 0 56px 58px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+  .use-card-travel {
+    grid-column: span 2;
+    padding: 56px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .use-card-nature { padding: 24px; }
+  .use-card-inner {
+    height: 100%;
+    background: var(--white);
+    border-radius: 16px;
+    padding: 34px 28px;
+    display: flex;
+    flex-direction: column;
+  }
+  .use-card-sleep .use-card-inner,
+  .use-card-nature .use-card-inner { justify-content: space-between; }
+  .use-card h3 {
+    font-size: 25px;
+    font-weight: 500;
+    margin: 0 0 18px;
+    line-height: 1.1;
+  }
+  .use-card-light h3 { color: var(--text-dark); }
+  .use-card-dark h3 { color: var(--white); }
+  .use-card p {
+    font-size: 11px;
+    line-height: 1.25;
+    max-width: 265px;
+  }
+  .use-card-light p { color: var(--text-body); }
+  .use-card-dark p { color: rgba(255,255,255,0.68); }
+  .card-icon {
+    width: 36px;
+    height: 36px;
+    display: block;
+    object-fit: contain;
+  }
+  .card-dots {
+    position: absolute;
+    top: 42px;
+    right: 34px;
+    width: 410px;
+    height: 126px;
+    opacity: 0.25;
+    background-image: radial-gradient(circle, rgba(255,255,255,0.9) 2px, transparent 2px);
+    background-size: 35px 35px;
+  }
+
+  .discover-all {
+    font-size: 12px;
+    color: #243657;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    text-decoration: none;
+    font-weight: 500;
+    margin-top: 0;
+    transition: gap 0.2s;
+  }
+  .discover-all:hover { gap: 10px; color: var(--text-dark); }
+
+  /* ── TESTIMONIAL ── */
+  .testimonial {
+    background: var(--white);
+    padding: 170px 48px 150px;
+    text-align: center;
+  }
+  .testimonial-inner {
+    max-width: 720px;
+    margin: 0 auto;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .testimonial-inner.visible { opacity: 1; transform: translateY(0); }
+  .testimonial blockquote {
+    font-family: 'Aeonik', sans-serif;
+    font-size: clamp(25px, 2.35vw, 34px);
+    font-weight: 400;
+    font-style: normal;
+    line-height: 1.16;
+    color: #000000;
+    margin: 0 auto 30px;
+    max-width: 680px;
+  }
+  .testimonial-author {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+    margin-top: 62px;
+  }
+  .author-avatar {
+    width: 58px; height: 58px;
+    border-radius: 50%;
+    background:
+      radial-gradient(circle at 50% 36%, #e3b08d 0 17%, transparent 18%),
+      radial-gradient(circle at 50% 92%, #243657 0 28%, transparent 29%),
+      linear-gradient(145deg, #f4f1ee, #e9e7e5);
+    box-shadow: inset 0 -12px 0 rgba(36,54,87,0.08);
+    overflow: hidden;
+  }
+  .author-info { text-align: left; }
+  .author-name { font-size: 18px; font-weight: 500; color: #000000; margin-bottom: 8px; }
+  .author-title { font-size: 12px; color: #8d8d8d; }
+  .star-rating { display: none; }
+  .trust-badge {
+    font-size: 10px;
+    color: #8d8d8d;
+    margin: 0;
+  }
+
+  /* ── CTA BANNER ── */
+  .cta-banner {
+    background: var(--navy-dark);
+    padding: 100px 48px;
+    text-align: center;
+  }
+  .cta-banner h2 {
+    font-family: 'Aeonik', sans-serif;
+    font-size: clamp(36px, 5vw, 64px);
+    font-weight: 500;
+    color: var(--white);
+    margin-bottom: 16px;
+    letter-spacing: -0.4px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.8s, transform 0.8s;
+  }
+  .cta-banner h2.visible { opacity: 1; transform: translateY(0); }
+  .cta-banner p {
+    color: rgba(255,255,255,0.5);
+    font-size: 16px;
+    margin-bottom: 40px;
+    max-width: 480px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.7;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #243657;
+    padding: 64px 48px 32px;
+    color: rgba(255,255,255,0.5);
+  }
+  .footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 48px;
+    padding-bottom: 48px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .footer-brand .nav-logo {
+    margin-bottom: 16px;
+    display: inline-flex;
+  }
+  .footer-brand .nav-logo-img { height: 26px; }
+  .footer-brand p {
+    font-size: 13px;
+    line-height: 1.7;
+    max-width: 240px;
+  }
+  .footer-col h4 {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--white);
+    margin-bottom: 16px;
+    letter-spacing: 0.3px;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 10px; }
+  .footer-col ul li a {
+    color: rgba(255,255,255,0.45);
+    text-decoration: none;
+    font-size: 13px;
+    transition: color 0.2s;
+  }
+  .footer-col ul li a:hover { color: var(--white); }
+  .footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 28px;
+    font-size: 12px;
+  }
+  .footer-socials { display: flex; gap: 16px; }
+  .footer-socials a {
+    color: rgba(255,255,255,0.4);
+    text-decoration: none;
+    font-size: 13px;
+    transition: color 0.2s;
+    width: 32px; height: 32px;
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .footer-socials a:hover { color: var(--white); border-color: rgba(255,255,255,0.3); }
+  .footer-links { display: flex; gap: 24px; }
+  .footer-links a {
+    color: rgba(255,255,255,0.35);
+    text-decoration: none;
+    font-size: 12px;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: rgba(255,255,255,0.7); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes countUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── EARPLUG SVG ── */
+  .ep-ring {
+    fill: none;
+    stroke-width: 2;
+    animation: ringFloat 4s ease-in-out infinite;
+  }
+  @keyframes ringFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+  .ep-ring-2 { animation-delay: 0.5s; }
+  .ep-ring-3 { animation-delay: 1s; }
+
+  /* ── MOBILE ── */
+  @media (max-width: 768px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    section { padding: 72px 24px; }
+    .hero {
+      min-height: 92vh;
+      padding: 110px 24px 76px;
+    }
+    .hero-product {
+      width: 118vw;
+      top: 45%;
+      opacity: 0.2;
+    }
+    .hero-dots {
+      width: 92vw;
+      height: 150px;
+      left: 14px;
+      bottom: 20px;
+      background-size: 34px 34px;
+    }
+    .hero-sub {
+      font-size: 16px;
+      line-height: 1.45;
+    }
+    .crafted {
+      padding: 72px 24px;
+    }
+    .crafted-inner {
+      grid-template-columns: 1fr;
+      gap: 48px;
+    }
+    .crafted-header .section-sub {
+      font-size: 15px;
+      line-height: 1.45;
+    }
+    .crafted-features {
+      order: 2;
+      padding-top: 0;
+    }
+    .crafted-image {
+      order: 1;
+    }
+    .feature-item {
+      padding-bottom: 34px;
+    }
+    .feature-item:not(:last-child) {
+      margin-bottom: 32px;
+    }
+    .difference { padding: 64px 20px; }
+    .difference-header {
+      margin-bottom: 44px;
+    }
+    .science-card {
+      grid-template-columns: 1fr;
+      gap: 28px;
+      min-height: auto;
+      border-radius: 28px;
+      padding: 28px;
+    }
+    .science-card-left {
+      padding: 0;
+    }
+    .science-card-left h3 {
+      margin-bottom: 28px;
+    }
+    .science-card-left p {
+      font-size: 18px;
+      line-height: 1.35;
+    }
+    .discover-link {
+      margin-top: 36px;
+      font-size: 17px;
+    }
+    .science-card-right {
+      border-radius: 26px;
+      margin: 0;
+      min-height: 470px;
+    }
+    .sc-product-area {
+      padding: 48px 64px 20px 30px;
+    }
+    .sc-product-img {
+      width: min(62vw, 280px);
+      height: min(62vw, 280px);
+    }
+    .sc-swatches {
+      right: 22px;
+      gap: 20px;
+    }
+    .sc-swatch {
+      width: 28px;
+      height: 28px;
+    }
+    .sc-stat-row {
+      padding: 0 28px 32px;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .shop-btn {
+      width: 100%;
+      min-width: 0;
+      padding: 18px 28px;
+    }
+    .use-cases {
+      padding: 72px 20px;
+    }
+    .use-cases-header {
+      margin-bottom: 52px;
+    }
+    .use-cases-header .section-sub {
+      font-size: 15px;
+      line-height: 1.4;
+    }
+    .cards-grid {
+      grid-template-columns: 1fr;
+      grid-template-rows: none;
+      gap: 18px;
+    }
+    .use-card {
+      min-height: 260px;
+    }
+    .use-card-focus,
+    .use-card-travel {
+      grid-column: auto;
+      padding: 34px;
+    }
+    .use-card-sleep,
+    .use-card-nature {
+      padding: 18px;
+    }
+    .card-dots {
+      width: 230px;
+      height: 100px;
+      right: 20px;
+      top: 26px;
+      background-size: 28px 28px;
+    }
+    .testimonial {
+      padding: 96px 24px 100px;
+    }
+    .testimonial blockquote {
+      font-size: 23px;
+      line-height: 1.22;
+    }
+    .testimonial-author {
+      margin-top: 44px;
+    }
+    .footer-inner { grid-template-columns: 1fr 1fr; }
+    .footer-bottom { flex-direction: column; gap: 20px; text-align: center; }
+    .trusted-logos { gap: 28px; }
+  }
+
+  /* ── COUNTER ANIMATION ── */
+  .counting { display: inline-block; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo"><img src="Logo343.png" alt="Duskpine" class="nav-logo-img"></a>
+  <ul class="nav-links">
+    <li><a href="#shop">Shop</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#benefits">Benefits</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-cart">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+      <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+      <line x1="3" y1="6" x2="21" y2="6"/>
+      <path d="M16 10a4 4 0 01-8 0"/>
+    </svg>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-blob hero-blob-1"></div>
+  <div class="hero-blob hero-blob-2"></div>
+  <img src="Rectangle 4320.png" alt="" class="hero-product">
+  <div class="hero-dots" aria-hidden="true"></div>
+  <!-- Abstract ear/wave shape -->
+  <svg class="hero-bg-shape" viewBox="0 0 500 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M250 50C140 50 50 140 50 250C50 360 140 450 250 450C310 450 310 380 310 310C310 250 370 220 390 180C420 120 370 50 250 50Z" fill="white"/>
+    <path d="M250 120C180 120 120 180 120 250C120 320 170 360 220 360C260 360 270 320 270 280C270 240 310 220 330 190C360 150 330 120 250 120Z" fill="white"/>
+  </svg>
+
+  <p class="hero-eyebrow">Premium earplugs</p>
+  <h1>Find your quiet.<br>Anytime, anywhere.</h1>
+  <p class="hero-sub">Premium <em>handcrafted</em> earplugs designed for better sleep, deeper focus, and everyday calm.</p>
+  <div class="hero-ctas">
+    <a href="#shop" class="btn-primary">Shop Now</a>
+    <a href="#about" class="btn-ghost">Learn More <span class="arrow">↗</span></a>
+  </div>
+</section>
+
+<!-- TRUSTED BY -->
+<div class="trusted">
+  <p class="trusted-label">Trusted by 12,000+ users for better sleep</p>
+  <div class="trusted-logos">
+    <span style="font-family:'Aeonik',sans-serif;font-style:italic;font-size:22px;">real</span>
+    <span style="font-family:'Aeonik',sans-serif;font-weight:300;font-size:14px;letter-spacing:3px;">LE TEMPS</span>
+    <span class="logo-tata">TA-TA KI</span>
+    <span class="logo-ehl">⟋EHL</span>
+    <span class="logo-sav">SAV</span>
+  </div>
+</div>
+
+<!-- CRAFTED -->
+<section class="crafted" id="about">
+  <div class="crafted-inner">
+    <div class="crafted-header reveal">
+      <h2 class="section-title">Crafted for your quiet moments</h2>
+      <p class="section-sub">Designed to reduce noise and improve your sleep, focus, and everyday comfort.</p>
+    </div>
+
+    <div class="crafted-features">
+      <div class="feature-item active" data-crafted-index="0">
+        <h3>Natural beeswax</h3>
+        <p>Made from high-quality beeswax for a soft, adaptive fit. Comfortably molds to your ear for a natural feel.</p>
+      </div>
+      <div class="feature-item" data-crafted-index="1">
+        <h3>Handmade</h3>
+        <p>Carefully crafted for comfort, durability, and consistency. Each piece is designed with attention to every detail.</p>
+      </div>
+      <div class="feature-item" data-crafted-index="2">
+        <h3>Noise Reduction</h3>
+        <p>Effectively reduces unwanted noise for better sleep and focus. Enjoy a quieter, more peaceful environment anytime.</p>
+      </div>
+    </div>
+
+    <div class="crafted-image">
+      <div class="crafted-image-frame">
+        <div class="crafted-slide crafted-slide-1 active">
+          <img src="Rectangle 4320.png" alt="White Duskpine earplugs">
+        </div>
+        <div class="crafted-slide crafted-slide-2">
+          <img src="handmade.png" alt="Handmade Duskpine earplugs">
+        </div>
+        <div class="crafted-slide crafted-slide-3">
+          <img src="Rectangle 4320.png" alt="Warm-toned Duskpine earplugs">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEEL THE DIFFERENCE -->
+<section class="difference" id="benefits">
+  <div class="difference-header reveal">
+    <h2 class="section-title">Feel the difference from the first night</h2>
+    <p class="section-sub">Experience noticeable quiet from the very first use.</p>
+  </div>
+
+  <div class="science-card">
+    <!-- Left: off-white text panel -->
+    <div class="science-card-left">
+      <div>
+        <h3>A decade of scientific research</h3>
+        <p>We helped a growing enterprise automate core business processes using AI-driven solutions, improving efficiency and reducing operational overhead.</p>
+      </div>
+      <a href="#" class="discover-link">Discover all earplugs ↗</a>
+    </div>
+
+    <!-- Right: white product panel -->
+    <div class="science-card-right">
+      <!-- Product image area -->
+      <div class="sc-product-area">
+        <img
+          src="Rectangle 4320.png"
+          alt="Duskpine earplugs"
+          class="sc-product-img"
+        />
+        <!-- Color swatches -->
+        <div class="sc-swatches">
+          <div class="sc-swatch sw-black active"></div>
+          <div class="sc-swatch sw-white"></div>
+          <div class="sc-swatch sw-navy"></div>
+          <div class="sc-swatch sw-navyd"></div>
+        </div>
+      </div>
+
+      <!-- Bottom stat + CTA row -->
+      <div class="sc-stat-row">
+        <div class="sc-stat-group">
+          <div class="stat-number">
+            <span class="counting" data-target="70">0</span><span class="stat-pct">%</span>
+          </div>
+          <p class="stat-label">Process Efficiency Increase</p>
+        </div>
+        <button class="shop-btn">Shop Now</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- USE CASES -->
+<section class="use-cases" id="shop">
+  <div class="use-cases-header reveal">
+    <h2 class="section-title">Find your quiet, wherever you are</h2>
+    <p class="section-sub">Block out the noise and reconnect with calm — whether you're sleeping, working, or traveling.</p>
+  </div>
+
+  <div class="cards-grid">
+    <!-- Card 1: Better Sleep (light) -->
+    <div class="use-card use-card-light use-card-sleep">
+      <div class="use-card-inner">
+        <img src="IconMoon.svg" alt="" class="card-icon">
+        <div>
+          <h3>Better Sleep</h3>
+          <p>Block unwanted noise and fall asleep faster with a comfortable, secure fit designed for all-night wear.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 2: Deep Focus (dark) -->
+    <div class="use-card use-card-dark use-card-focus">
+      <div class="card-dots" aria-hidden="true"></div>
+      <h3>Deep Focus</h3>
+      <p>Eliminate distractions and stay fully present, whether you're working, studying, or relaxing.</p>
+    </div>
+
+    <!-- Card 3: Travel Comfort (light) -->
+    <div class="use-card use-card-light use-card-travel">
+      <div>
+        <h3>Travel Comfort</h3>
+        <p>Enjoy quiet journeys anywhere — from flights to busy environments — with reliable noise reduction.</p>
+      </div>
+      <a href="#" class="discover-all">Discover all earplugs ↗</a>
+    </div>
+
+    <!-- Card 4: Natural & Reusable (light with icon) -->
+    <div class="use-card use-card-light use-card-nature">
+      <div class="use-card-inner">
+        <img src="IconNature.svg" alt="" class="card-icon">
+        <div>
+          <h3>Natural & Reusable</h3>
+          <p>Made from premium beeswax, offering a soft, reusable, and eco-conscious solution.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIAL -->
+<section class="testimonial">
+  <div class="testimonial-inner">
+    <blockquote>I’ve struggled with light sleep for years. These are the only earplugs that actually helped me sleep through the night.</blockquote>
+    <p class="trust-badge">Free shipping • 30-day guarantee • 1 Year Warranty</p>
+    <div class="testimonial-author">
+      <div class="author-avatar" aria-hidden="true"></div>
+      <div class="author-info">
+        <div class="author-name">Sarah L.</div>
+        <div class="author-title">Premium Customer</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section class="cta-banner">
+  <h2 id="cta-heading">Ready for better sleep?</h2>
+  <p>It's time to unleash your best comfort, build deeper relationships, and break free from your old inbound marketing playbook.</p>
+  <a href="#shop" class="btn-primary">Shop Now</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a href="#" class="nav-logo"><img src="Logo343.png" alt="Duskpine" class="nav-logo-img"></a>
+      <p>Premium handcrafted earplugs designed for better sleep, deeper focus, and everyday calm.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <ul>
+        <li><a href="#">Sleep</a></li>
+        <li><a href="#">Focus</a></li>
+        <li><a href="#">Travel</a></li>
+        <li><a href="#">Bundles</a></li>
+        <li><a href="#">Benefits</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Science</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Press</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="mailto:hello@duskpine.com">hello@duskpine.com</a></li>
+        <li><a href="tel:+18001234567">+1 800 123 456 7</a></li>
+        <li><a href="#">FAQ</a></li>
+        <li><a href="#">Support</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom" style="max-width:1200px;margin:0 auto;">
+    <span>© Duskpine 2025. All Rights Reserved.</span>
+    <div class="footer-links">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+    </div>
+    <div class="footer-socials">
+      <a href="#">f</a>
+      <a href="#">in</a>
+      <a href="#">𝕏</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ── NAV scroll effect ──
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// ── Nav active state on click ──
+document.querySelectorAll('.nav-links a').forEach(link => {
+  link.addEventListener('click', () => {
+    document.querySelectorAll('.nav-links a').forEach(item => item.classList.remove('active'));
+    link.classList.add('active');
+  });
+});
+
+// ── Intersection Observer for reveal animations ──
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.15 });
+
+document.querySelectorAll('.reveal, .use-card, .science-card, .testimonial-inner, .crafted-image').forEach(el => observer.observe(el));
+
+// ── Crafted section scroll image states ──
+const craftedItems = Array.from(document.querySelectorAll('.feature-item'));
+const craftedSlides = Array.from(document.querySelectorAll('.crafted-slide'));
+
+function setCraftedActive(index) {
+  craftedItems.forEach((item, i) => item.classList.toggle('active', i === index));
+  craftedSlides.forEach((slide, i) => slide.classList.toggle('active', i === index));
+}
+
+function updateCraftedActive() {
+  if (!craftedItems.length) return;
+
+  const viewportTarget = window.innerHeight * 0.55;
+  let closestIndex = 0;
+  let closestDistance = Infinity;
+
+  craftedItems.forEach((item, index) => {
+    const rect = item.getBoundingClientRect();
+    const itemCenter = rect.top + rect.height / 2;
+    const distance = Math.abs(itemCenter - viewportTarget);
+
+    if (distance < closestDistance) {
+      closestDistance = distance;
+      closestIndex = index;
+    }
+  });
+
+  setCraftedActive(closestIndex);
+}
+
+craftedItems.forEach((item, index) => {
+  item.addEventListener('mouseenter', () => setCraftedActive(index));
+  item.addEventListener('focusin', () => setCraftedActive(index));
+});
+
+window.addEventListener('scroll', updateCraftedActive, { passive: true });
+window.addEventListener('resize', updateCraftedActive);
+updateCraftedActive();
+
+// CTA heading
+const ctaHeading = document.getElementById('cta-heading');
+const ctaObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) entry.target.classList.add('visible');
+  });
+}, { threshold: 0.3 });
+ctaObserver.observe(ctaHeading);
+
+// ── Count-up animation ──
+function animateCount(el, target, duration = 1800) {
+  let start = 0;
+  const step = target / (duration / 16);
+  const timer = setInterval(() => {
+    start = Math.min(start + step, target);
+    el.textContent = Math.floor(start);
+    if (start >= target) clearInterval(timer);
+  }, 16);
+}
+
+const statObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const target = parseInt(entry.target.dataset.target);
+      animateCount(entry.target, target);
+      statObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.5 });
+
+document.querySelectorAll('.counting').forEach(el => statObserver.observe(el));
+
+// ── Smooth parallax on hero blobs ──
+window.addEventListener('mousemove', (e) => {
+  const x = (e.clientX / window.innerWidth - 0.5) * 30;
+  const y = (e.clientY / window.innerHeight - 0.5) * 30;
+  document.querySelector('.hero-blob-1').style.transform = `translate(${x * 0.5}px, ${y * 0.5}px)`;
+  document.querySelector('.hero-blob-2').style.transform = `translate(${-x * 0.3}px, ${-y * 0.3}px)`;
+});
+
+// ── Swatch interactivity ──
+document.querySelectorAll('.sc-swatch').forEach(swatch => {
+  swatch.addEventListener('click', () => {
+    document.querySelectorAll('.sc-swatch').forEach(s => s.classList.remove('active'));
+    swatch.classList.add('active');
+  });
+});
+
+// ── Trusted logos fade-in on load ──
+document.querySelectorAll('.trusted-logos span').forEach((el, i) => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(10px)';
+  el.style.transition = `opacity 0.5s ease ${0.1 + i * 0.1}s, transform 0.5s ease ${0.1 + i * 0.1}s`;
+  setTimeout(() => {
+    el.style.opacity = '';
+    el.style.transform = '';
+  }, 300);
+});
+</script>
+</body>
+</html>
